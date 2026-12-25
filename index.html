@@ -363,10 +363,10 @@
       document.getElementById('about-text').innerHTML = about.text;
     }
 
-    // microCMS の x（ID・@つきのID・プロフィールの URL のどれでもよい）を連絡先のリンク先にする。
+    // microCMS の x_id（ID・@つきのID・プロフィールの URL のどれでもよい）を連絡先のリンク先にする。
     // 空や読み込み失敗のときは、HTML に書いてあるリンクのままにする
     function renderContact(contact) {
-      const id = String(contact.x ?? '').trim()
+      const id = String(contact.x_id ?? '').trim()
         .replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, '')
         .replace(/^@/, '')
         .replace(/[/?#].*$/, '');
