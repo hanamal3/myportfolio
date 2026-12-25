@@ -4,280 +4,287 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HANAE | Portfolio</title>
+  <meta name="description" content="HANAEのポートフォリオ。思いついたら、すぐかたちに。AIと一緒に、わくわくするものをつくっています。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:        #FAFAF8;
-      --bg-alt:    #F2EFEA;
-      --text:      #1E1C1A;
-      --muted:     #6E6B65;
-      --accent:    #B8874E;
-      --border:    #E5E0D8;
+      --red:     #EE5128;
+      --green:   #0B7A50;
+      --blue:    #2A62B0;
+      --mustard: #EDBB34;
+      --pink:    #FAD9D3;
+      --red-deep: #D23A12; /* ピンクの上でも読める赤（3.6:1） */
+      --sky:     #9CC3D8;
+      --ink:     #161412;
+      --white:   #FFFFFF;
+      --display: 'Dela Gothic One', 'Hiragino Sans', sans-serif;
+      --body: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      --max: 1160px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
     body {
-      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      font-family: var(--body);
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; }
+    .band { padding: clamp(4rem, 9vw, 7rem) var(--gutter); }
+    .band-title {
+      font-weight: 900;
+      font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+      line-height: 1.35;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    /* ── ボタン ── */
+    .button {
+      display: inline-block;
+      font: 900 1rem/1.4 var(--body);
+      color: var(--white);
+      background: var(--ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.85rem 1.75rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button:hover { background: var(--blue); }
 
-    /* ── Header ── */
-    header {
+    /* ── ヘッダー ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.5rem 3rem;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 10;
+      gap: 1rem;
+      padding: 0.8rem var(--gutter);
+      background: var(--white);
     }
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-    nav { display: flex; gap: 2rem; }
-    nav a {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--text); }
+    .logo { font-family: var(--display); font-size: 1.15rem; text-decoration: none; }
+    .site-header nav { display: flex; gap: clamp(0.9rem, 3vw, 2rem); }
+    .site-header nav a { font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+    .site-header nav a:hover { color: var(--blue); }
 
-    /* ── Hero ── */
-    .hero {
-      display: flex;
-      flex-direction: column;
+    /* ── ヒーロー ── */
+    .hero { background: var(--pink); padding: clamp(2rem, 4vw, 3rem) var(--gutter); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
       align-items: center;
-      justify-content: center;
-      padding: 7rem 2rem;
-      text-align: center;
     }
-    .hero h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3.5rem, 9vw, 6.5rem);
-      font-weight: 800;
-      letter-spacing: 0.15em;
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(4rem, 9.2vw, 7.25rem);
       line-height: 1;
-      margin-bottom: 1rem;
+      margin-left: -0.04em;
+      white-space: nowrap;
     }
-    .hero-sub {
-      font-size: 0.7rem;
-      letter-spacing: 0.4em;
-      color: var(--muted);
+    /* 名前は1文字ずつ色を変え、柄は2文字だけにする */
+    .hero h1 span { background: var(--c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero h1 span:nth-child(1) { --c: radial-gradient(circle, var(--white) 20%, transparent 22%) 0 0 / .2em .2em, var(--red-deep); }
+    .hero h1 span:nth-child(2) { --c: linear-gradient(var(--green), var(--green)); }
+    .hero h1 span:nth-child(3) { --c: linear-gradient(var(--white) 6%, transparent 6%) 0 0 / .2em .2em, linear-gradient(90deg, var(--white) 6%, transparent 6%) 0 0 / .2em .2em, var(--ink); }
+    .hero h1 span:nth-child(4) { --c: linear-gradient(var(--blue), var(--blue)); }
+    .hero h1 span:nth-child(5) { --c: linear-gradient(var(--red-deep), var(--red-deep)); }
+    .hero-lead {
+      font-weight: 900;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      line-height: 1.7;
+      margin-top: 1.5rem;
     }
-    .hero-line {
-      width: 40px;
-      height: 1px;
-      background: var(--accent);
-      margin: 1.5rem auto;
-    }
+    .hero-lead span { display: inline-block; }
+    .stage { text-align: center; }
+    .stage svg { width: 100%; max-height: 64vh; }
+    .stage .button { margin-top: 0.75rem; }
 
-    /* ── Section ── */
-    section { padding: 5rem 2rem; }
-    section.alt { background: var(--bg-alt); }
+    /* 組み立てアニメーション */
+    .part { transform-box: fill-box; transform-origin: center; }
+    .can-build .part {
+      transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+      transition: transform 0.45s cubic-bezier(.5, 0, .2, 1.25) var(--d, 0s);
+    }
+    .can-build.built .part { transform: none; }
+    .guides { opacity: 0; transition: opacity 0.3s; }
+    .can-build:not(.built) .guides { opacity: 1; }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-    .section-header h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      margin-bottom: 0.75rem;
-    }
-    .section-header::after {
-      content: '';
-      display: block;
-      width: 32px;
-      height: 1px;
-      background: var(--accent);
-      margin: 0 auto;
-    }
-
-    /* ── Works ── */
+    /* ── 作品 ── */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      max-width: 1100px;
-      margin: 0 auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
     }
-    .work-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
+    .work { display: flex; flex-direction: column; }
+    .work:nth-child(5n+1) { --c: var(--mustard); }
+    .work:nth-child(5n+2) { --c: var(--sky); }
+    .work:nth-child(5n+3) { --c: var(--green); }
+    .work:nth-child(5n+4) { --c: var(--red); }
+    .work:nth-child(5n)   { --c: var(--blue); }
+    .work-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--white); border: clamp(10px, 1.4vw, 16px) solid var(--c); }
+    .work-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.1rem 0 0; }
+    .work-name { word-break: auto-phrase; text-wrap: balance; font-weight: 900; font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.4; }
+    .work-kind { font-weight: 700; line-height: 1.6; margin-top: 0.25rem; }
+    .work-desc { margin: 0.6rem 0 1.2rem; }
+    .work .button { margin-top: auto; padding: 0.6rem 1.4rem; font-size: 0.95rem; }
+    @media (min-width: 800px) {
+      .work:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.7fr 1fr; }
+      .work:first-child .work-body { justify-content: center; padding: 0 0 0 2.5rem; }
+      .work:first-child .button { margin-top: 0; }
+      .work:first-child .work-name { font-size: 1.7rem; }
     }
-    .work-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
-    }
-    .work-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
-    .work-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
-    .work-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
-    .work-desc  { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
-    .work-link  {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--accent);
-      margin-top: auto;
-      padding-top: 1rem;
-      align-self: flex-start;
-      transition: opacity 0.2s;
-    }
-    .work-link:hover { opacity: 0.7; text-decoration: none; }
 
-    /* ── Skills ── */
-    .skills-grid {
+    /* ── できること ── */
+    .skill { padding-top: 0; }
+    .skills {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 2rem 3rem;
-      max-width: 960px;
-      margin: 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
     }
-    .skill-item { display: flex; align-items: flex-start; gap: 1rem; }
-    .skill-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      margin-top: 0.45rem;
-    }
-    .skill-name { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .skill-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
-
-    /* ── About ── */
-    .about-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3rem;
-    }
-    @media (min-width: 768px) {
-      .about-inner { flex-direction: row; align-items: flex-start; }
-    }
-    .about-img-wrap { flex-shrink: 0; }
-    .about-img-wrap img {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--border);
-    }
-    .about-text { font-size: 0.88rem; color: var(--muted); line-height: 1.9; }
-    .about-text p + p { margin-top: 0.8rem; }
-
-    /* ── Contact ── */
-    .contact-inner { text-align: center; }
-    .contact-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-    .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
-    .contact-links a {
-      font-size: 0.82rem;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
-      transition: border-color 0.2s;
-    }
-    .contact-links a:hover { border-color: var(--accent); text-decoration: none; }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--border);
-      padding: 2rem;
-      border-top: 1px solid var(--border);
+    .skills svg { width: 96px; height: 96px; margin-bottom: 1rem; }
+    .skills h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.5; }
+    .skills p { margin-top: 0.3rem; }
+    .skill-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+    .skill-links .button { padding: 0.5rem 1.2rem; font-size: 0.92rem; }
+    @media (min-width: 800px) {
+      /* 最後の行が1つだけになるときは、横いっぱいに広げる */
+      .skills > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.75rem; }
+      .skills > li:last-child:nth-child(3n+1) svg { flex-shrink: 0; margin: 0; width: 128px; height: 128px; }
     }
 
-    /* ── Loading ── */
-    .loading { text-align: center; color: var(--border); font-size: 0.82rem; padding: 2rem; grid-column: 1/-1; }
+    /* ── 自己紹介 ── */
+    .about { background: var(--green); color: var(--white); }
+    .about-inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .about-inner img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+    .about .band-title { margin-bottom: 1.25rem; }
+    .about-text { max-width: 34em; font-size: 1.05rem; }
+    .about-text p + p { margin-top: 0.9rem; }
 
-    @media (max-width: 640px) {
-      header { padding: 1.2rem 1.5rem; }
-      nav { gap: 1.2rem; }
-      .hero { padding: 5rem 1.5rem; }
+    /* ── 連絡先 ── */
+    .contact { background: var(--mustard); }
+    .contact-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+    .contact .band-title { margin-bottom: 0.5rem; }
+    .contact p { font-size: 1.1rem; }
+    .contact .button { font-size: 1.5rem; padding: 0.9rem 3rem; }
+
+    footer { padding: 1.5rem var(--gutter); font-size: 0.9rem; }
+    .status { grid-column: 1 / -1; font-weight: 700; }
+
+    @media (max-width: 799px) {
+      .hero-grid, .about-inner, .works-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { font-size: 18.5vw; }
+      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-inner img { max-width: 320px; }
+    }
+    @media (max-width: 520px) {
+      .skills { grid-template-columns: minmax(0, 1fr); }
+      .skills > li { display: grid; grid-template-columns: 64px 1fr; gap: 1.1rem; }
+      .skills > li.status { display: block; }
+      .skills svg { width: 64px; height: 64px; margin: 0; }
+      .site-header nav a { font-size: 0.82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .can-build .part, .guides { transition: none; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <span class="logo">HANAE</span>
-    <nav>
-      <a href="#works">WORKS</a>
-      <a href="#skill">SKILL</a>
-      <a href="#contact">CONTACT</a>
+  <header class="site-header">
+    <a class="logo" href="#top">HANAE</a>
+    <nav aria-label="ページ内">
+      <a href="#works">作品</a>
+      <a href="#skill">できること</a>
+      <a href="#about">自己紹介</a>
+      <a href="#contact">連絡先</a>
     </nav>
   </header>
 
-  <div class="hero">
-    <h2>HANAE</h2>
-    <div class="hero-line"></div>
-    <p class="hero-sub">PORTFOLIO</p>
-  </div>
-
-  <section id="works" class="alt">
-    <div class="section-header"><h3>WORKS</h3></div>
-    <div class="works-grid" id="works-grid">
-      <p class="loading">読み込み中...</p>
-    </div>
-  </section>
-
-  <section id="skill">
-    <div class="section-header"><h3>SKILL</h3></div>
-    <div class="skills-grid" id="skills-grid">
-      <p class="loading">読み込み中...</p>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="section-header"><h3>ABOUT</h3></div>
-    <div class="about-inner" id="about-inner">
-      <p class="loading">読み込み中...</p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-header"><h3>CONTACT</h3></div>
-    <div class="contact-inner">
-      <p class="contact-note">お問い合わせは、X の DM にてお願いいたします。</p>
-      <div class="contact-links">
-        <a href="https://x.com/malo580102" target="_blank" rel="noopener noreferrer">X（@malo580102）</a>
+  <main id="top">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 aria-label="HANAE"><span aria-hidden="true">H</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span><span aria-hidden="true">A</span><span aria-hidden="true">E</span></h1>
+          <p class="hero-lead"><span>思いついたら、すぐかたちに。</span><br><span>AIと一緒に、わくわくするものを</span><span>つくっています。</span></p>
+        </div>
+        <div class="stage">
+          <svg id="monster" class="built" viewBox="130 0 870 1000" role="img" aria-label="手をふる青いもふもふ">
+            <defs>
+              <!-- 青い毛だけを残し、背景と影を透明にする -->
+              <filter id="fur" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 0 5 0 -0.5"/>
+              </filter>
+              <image id="photo" href="https://images.microcms-assets.io/assets/08cc6ccb59c448b0bd1691a75031f6da/65685367518d46dcbea1e4e15a67e2d9/S__33431562.jpg" x="65" y="0" width="985" height="985"/>
+              <clipPath id="c-arm-l"><path d="M190 20H436V215L418 290C385 320 360 360 348 412H190Z"/></clipPath>
+              <clipPath id="c-arm-r"><path d="M772 356C812 430 812 560 795 640 785 680 762 700 756 760H900V356Z"/></clipPath>
+              <clipPath id="c-legs"><path d="M400 796C430 822 480 838 560 838S690 825 715 796V940H400Z"/></clipPath>
+              <clipPath id="c-body"><path d="M434 100H800V352H778C818 430 818 560 801 642 791 682 768 702 764 756L715 802C690 831 640 844 560 844S430 828 400 802L290 760V404H342C354 356 379 316 412 286L434 215Z"/></clipPath>
+              <clipPath id="c-face"><ellipse cx="611" cy="276" rx="56" ry="44"/></clipPath>
+            </defs>
+            <g class="guides" fill="none" stroke="#161412" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round">
+              <path d="M310 350H400M790 540H880M490 830V910M630 830V910"/>
+            </g>
+            <g class="part" style="--y:66px;--d:0s"><g clip-path="url(#c-legs)"><use href="#photo" filter="url(#fur)"/></g></g>
+            <g class="part" style="--x:-62px;--y:-16px;--r:-7deg;--d:.12s"><g clip-path="url(#c-arm-l)"><use href="#photo" filter="url(#fur)"/></g></g>
+            <g class="part" style="--x:70px;--y:6px;--r:-6deg;--d:.24s"><g clip-path="url(#c-arm-r)"><use href="#photo" filter="url(#fur)"/></g></g>
+            <g clip-path="url(#c-body)"><use href="#photo" filter="url(#fur)"/></g>
+            <use href="#photo" clip-path="url(#c-face)"/>
+          </svg>
+          <button class="button" id="build" type="button" hidden>ばらす</button>
+        </div>
       </div>
     </div>
-  </section>
+
+    <section id="works" class="band">
+      <div class="wrap">
+        <h2 class="band-title">つくったもの</h2>
+        <div class="works-grid" id="works-grid"><p class="status">読み込み中です</p></div>
+      </div>
+    </section>
+
+    <section id="skill" class="band skill">
+      <div class="wrap">
+        <h2 class="band-title">できること</h2>
+        <ul class="skills" id="skills-grid"><li class="status">読み込み中です</li></ul>
+      </div>
+    </section>
+
+    <section id="about" class="band about">
+      <div class="wrap about-inner">
+        <div id="about-image"></div>
+        <div>
+          <h2 class="band-title">自己紹介</h2>
+          <div class="about-text" id="about-text"><p class="status">読み込み中です</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band contact">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 class="band-title">気になったら、<br>話しかけてください</h2>
+          <p>X の DM でお待ちしています。</p>
+        </div>
+        <a class="button" id="contact-x" href="https://x.com/malo580102" target="_blank" rel="noopener noreferrer" aria-label="X のプロフィール">X</a>
+      </div>
+    </section>
+  </main>
 
   <footer>© HANAE</footer>
 
@@ -286,10 +293,15 @@
     const API_KEY  = 'tvnaBFed6VMzK0ospDcTRMkOYWgEGnczxInx';
     const HEADERS  = { 'X-MICROCMS-API-KEY': API_KEY };
 
-    const SKILL_COLORS = [
-      '#C9A87A', '#8EB8A0', '#B89EC9', '#8EA8C9',
-      '#C9B88E', '#9EC9A0', '#C98E8E', '#8EC9C4',
-      '#C4C98E', '#A88EC9',
+    // スキルの絵: 色と柄の組み合わせで見分ける、かたちのシール
+    const SHAPES = [
+      '<path fill="#EE5128" d="M48 2 59 22 80 12 74 35 96 44 76 57 86 78 63 75 56 96 41 78 21 90 23 66 0 60 19 46 8 25 31 26Z"/><circle cx="48" cy="50" r="13" fill="#fff"/>',
+      '<circle cx="48" cy="48" r="46" fill="#EDBB34"/><g fill="#2A62B0"><circle cx="30" cy="28" r="8"/><circle cx="62" cy="24" r="8"/><circle cx="46" cy="52" r="8"/><circle cx="76" cy="52" r="8"/><circle cx="20" cy="60" r="8"/><circle cx="58" cy="78" r="8"/></g>',
+      '<path fill="#161412" d="M4 4h88v88H4Z"/><path stroke="#fff" stroke-width="3" d="M26 4v88M48 4v88M70 4v88M4 26h88M4 48h88M4 70h88"/>',
+      '<g fill="#0B7A50"><circle cx="48" cy="24" r="22"/><circle cx="72" cy="48" r="22"/><circle cx="48" cy="72" r="22"/><circle cx="24" cy="48" r="22"/></g><circle cx="48" cy="48" r="13" fill="#F3B9B1"/>',
+      '<path fill="#F3B9B1" d="M4 4h88L48 92Z"/><path stroke="#EE5128" stroke-width="7" stroke-linecap="round" d="M26 18l8 8M52 16v11M74 18l-7 9M42 42l-3 10M60 42l-7 9M49 66v8"/>',
+      '<path fill="none" stroke="#2A62B0" stroke-width="16" d="M10 84V48a38 38 0 0 1 76 0v36"/><path fill="none" stroke="#fff" stroke-width="12" d="M24 84V48a24 24 0 0 1 48 0v36"/><path fill="none" stroke="#EE5128" stroke-width="14" d="M37 84V48a11 11 0 0 1 22 0v36"/>',
+      '<circle cx="48" cy="28" r="26" fill="#EE5128"/><circle cx="28" cy="64" r="26" fill="#EDBB34"/><circle cx="68" cy="64" r="26" fill="#2A62B0"/><g fill="none" stroke="#161412" stroke-width="4" stroke-linecap="round"><path d="M40 22v1M56 22v1M41 32q7 7 14 0M20 60v1M36 60v1M21 70q7 7 14 0"/><path stroke="#fff" d="M60 60v1M76 60v1M61 70q7 7 14 0"/></g>',
     ];
 
     async function get(endpoint) {
@@ -304,41 +316,77 @@
 
     function renderWorks(works) {
       const grid = document.getElementById('works-grid');
-      if (!works.length) { grid.innerHTML = '<p class="loading">作品はまだありません</p>'; return; }
-      grid.innerHTML = works.map(w => `
-        <div class="work-card">
-          <img src="${w.image.url}" alt="${e(w.title)}" loading="lazy">
-          <div class="work-card-body">
-            <p class="work-title">${e(w.title)}</p>
+      if (!works.length) { grid.innerHTML = '<p class="status">作品はまだありません</p>'; return; }
+      grid.innerHTML = works.map(w => {
+        // 「名前 — 説明」の形のタイトルは、名前と説明に分けて表示する
+        const [name, ...kind] = String(w.title ?? '').split(' — ');
+        return `
+        <article class="work">
+          <img class="work-photo" src="${e(w.image?.url)}" alt="${e(name)}の画面" loading="lazy">
+          <div class="work-body">
+            <h3 class="work-name">${e(name)}</h3>
+            ${kind.length ? `<p class="work-kind">${e(kind.join(' — '))}</p>` : ''}
             <p class="work-desc">${e(w.description)}</p>
-            ${w.link ? `<a class="work-link" href="${e(w.link)}" target="_blank" rel="noopener noreferrer">VIEW SITE →</a>` : ''}
+            ${w.link ? `<a class="button" href="${e(w.link)}" target="_blank" rel="noopener noreferrer" aria-label="作品を見る: ${e(name)}">作品を見る</a>` : ''}
           </div>
-        </div>
-      `).join('');
+        </article>`;
+      }).join('');
+    }
+
+    // microCMS の links（1行に1つ「表示名 URL」）をリンクの一覧にする
+    function skillLinks(text) {
+      const items = String(text ?? '').split('\n')
+        .map(line => line.trim().match(/^(.*?)\s*(https?:\/\/\S+)$/))
+        .filter(Boolean)
+        .map(([, label, url]) => `<li><a class="button" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label || url)}</a></li>`);
+      return items.length ? `<ul class="skill-links">${items.join('')}</ul>` : '';
     }
 
     function renderSkills(skills) {
       const grid = document.getElementById('skills-grid');
       const sorted = [...skills].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
-      if (!sorted.length) { grid.innerHTML = '<p class="loading">スキルはまだありません</p>'; return; }
+      if (!sorted.length) { grid.innerHTML = '<li class="status">スキルはまだありません</li>'; return; }
       grid.innerHTML = sorted.map((s, i) => `
-        <div class="skill-item">
-          <div class="skill-dot" style="background:${SKILL_COLORS[i % SKILL_COLORS.length]}"></div>
+        <li>
+          <svg viewBox="0 0 96 96" aria-hidden="true">${SHAPES[i % SHAPES.length]}</svg>
           <div>
-            <p class="skill-name">${e(s.title)}</p>
-            <p class="skill-desc">${e(s.description)}</p>
+            <h3>${e(s.title)}</h3>
+            <p>${e(s.description)}</p>
+            ${skillLinks(s.links)}
           </div>
-        </div>
+        </li>
       `).join('');
     }
 
     function renderAbout(about) {
-      document.getElementById('about-inner').innerHTML = `
-        <div class="about-img-wrap">
-          <img src="${about.image.url}" alt="HANAE" loading="lazy">
-        </div>
-        <div class="about-text">${about.text}</div>
-      `;
+      document.getElementById('about-image').innerHTML = `<img src="${e(about.image?.url)}" alt="手をふる青いもふもふのキャラクター" loading="lazy">`;
+      document.getElementById('about-text').innerHTML = about.text;
+    }
+
+    // microCMS の x（ID・@つきのID・プロフィールの URL のどれでもよい）を連絡先のリンク先にする。
+    // 空や読み込み失敗のときは、HTML に書いてあるリンクのままにする
+    function renderContact(contact) {
+      const id = String(contact.x ?? '').trim()
+        .replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, '')
+        .replace(/^@/, '')
+        .replace(/[/?#].*$/, '');
+      if (!/^\w{1,15}$/.test(id)) return;
+      document.getElementById('contact-x').href = `https://x.com/${id}`;
+    }
+
+    function setupMonster() {
+      const monster = document.getElementById('monster');
+      const button = document.getElementById('build');
+      const setBuilt = built => {
+        monster.classList.toggle('built', built);
+        button.textContent = built ? 'ばらす' : '組み立てる';
+      };
+      button.hidden = false;
+      button.addEventListener('click', () => setBuilt(!monster.classList.contains('built')));
+      monster.classList.add('can-build');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setBuilt(false);
+      setTimeout(() => setBuilt(true), 1100);
     }
 
     async function init() {
@@ -351,13 +399,15 @@
         renderAbout(about);
       } catch (err) {
         console.error(err);
-        document.querySelectorAll('.loading').forEach(el => {
-          el.textContent = 'データの読み込みに失敗しました';
+        document.querySelectorAll('.status').forEach(el => {
+          el.textContent = '読み込めませんでした。ページを再読み込みしてください';
         });
       }
     }
 
+    setupMonster();
     init();
+    get('contact').then(renderContact).catch(console.error);
   </script>
 </body>
 </html>
