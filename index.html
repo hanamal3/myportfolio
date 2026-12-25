@@ -272,9 +272,9 @@
   <section id="contact">
     <div class="section-header"><h3>CONTACT</h3></div>
     <div class="contact-inner">
-      <p class="contact-note">お問い合わせは、SNSかメールにてお願いいたします。</p>
-      <div class="contact-links" id="contact-links">
-        <span class="loading">読み込み中...</span>
+      <p class="contact-note">お問い合わせは、X の DM にてお願いいたします。</p>
+      <div class="contact-links">
+        <a href="https://x.com/malo580102" target="_blank" rel="noopener noreferrer">X（@malo580102）</a>
       </div>
     </div>
   </section>
@@ -341,22 +341,14 @@
       `;
     }
 
-    function renderContact(contact) {
-      const links = [];
-      if (contact.instagram) links.push(`<a href="${e(contact.instagram)}" target="_blank" rel="noopener noreferrer">Instagram</a>`);
-      if (contact.email)     links.push(`<a href="mailto:${e(contact.email)}">${e(contact.email)}</a>`);
-      document.getElementById('contact-links').innerHTML = links.join('') || '<span>-</span>';
-    }
-
     async function init() {
       try {
-        const [worksData, skillsData, about, contact] = await Promise.all([
-          get('works'), get('skills'), get('about'), get('contact'),
+        const [worksData, skillsData, about] = await Promise.all([
+          get('works'), get('skills'), get('about'),
         ]);
         renderWorks(worksData.contents);
         renderSkills(skillsData.contents);
         renderAbout(about);
-        renderContact(contact);
       } catch (err) {
         console.error(err);
         document.querySelectorAll('.loading').forEach(el => {
